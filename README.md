@@ -13,6 +13,7 @@ Program dibuat dalam dua versi untuk membandingkan pendekatan **Prosedural** dan
 ## Aturan Program
 
 Sesuai ketentuan soal:
+
 1. **Kurs Konversi**: 1 Yen = Rp 110,00.
 2. **Fee Jastip**:
    - Pilihan pelanggan: 20% dari harga barang.
@@ -20,9 +21,9 @@ Sesuai ketentuan soal:
 3. **Biaya Bagasi**:
    - Tarif standar 1.300 Yen per kg.
    - Kalau total berat kurang dari 1.000 gram (1 kg), tetap dihitung 1 kg.
-   - Barang bervolume besar (*bulky*) beratnya dikali 2.
+   - Barang bervolume besar (_bulky_) beratnya dikali 2.
 4. **Diskon**: Potongan 5% jika total belanja setelah dikonversi ke Rupiah lebih dari Rp 1.000.000.
-5. **Validasi Input**: Mengecek input supaya program tidak error atau *crash* kalau user memasukkan angka negatif atau bukan angka.
+5. **Validasi Input**: Mengecek input supaya program tidak error atau _crash_ kalau user memasukkan angka negatif atau bukan angka.
 
 ## Fitur Menu
 
@@ -37,12 +38,14 @@ Sesuai ketentuan soal:
 Pastikan sudah menginstall `gcc`, lalu jalankan perintah berikut di terminal:
 
 **Versi Prosedural:**
+
 ```bash
 gcc procedural/procedural.c -o _out/procedural.exe
 ./_out/procedural.exe
 ```
 
 **Versi Fungsional:**
+
 ```bash
 gcc functional/functional.c -o _out/functional.exe
 ./_out/functional.exe
