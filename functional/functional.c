@@ -382,3 +382,46 @@ int main() {
 
   return 0;
 }
+
+/*
+Convert yen to rupiah with fixed rate defined above (1 円 - 110 IDR)
+
+@param[in] yen_amount The amount of yen
+@param[out] rupiah amount in specified yen amount
+*/
+int calc_kurs_idr(int yen_amount) { return yen_amount * KURS_YEN; }
+
+/*
+Calculate baggage tariff with provided weight in yen
+
+@param[in] weight Weight input
+@param[out] yen output
+*/
+int calc_baggage_tariff(int weight) {
+  // prevent kalau weight < 1 hasilnya 1
+  int final_weight = min_weight(weight);
+  return (final_weight / 1000) * BAGGAGE_TARIFF;
+}
+
+void print_item_summary(struct ITEM item) {
+  int baggage_weight = calc_baggage_weight(item);
+  int total_idr = calc_kurs_idr(item.price * item.qty);
+  int baggage_cost = calc_baggage_tariff(baggage_weight);
+
+  printf("%s: Harga Rp %d, Tarif bagasi Rp %d\n", item.name, total_idr,
+         baggage_cost);
+}
+
+/*
+Hitung minimal bagasi
+- Input: (number)
+- Process: number kurang dari 0 ? return 1 : return number
+- Output: weight
+*/
+
+/*
+Hitung minimal bagasi
+- Input: (number)
+- Process: number kurang dari 0 ? return 1 : return number
+- Output: weight
+*/
