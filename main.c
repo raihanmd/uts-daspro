@@ -18,15 +18,11 @@ int main() {
     // struct ITEM my_item6 = {"Fuad", 1000, PILIHAN_PELANGGAN, 500, true, 1};
     // struct ITEM my_item7 = {"Fuad", 1000, PILIHAN_PELANGGAN, 500, true, 1};
 
-    int item_count = 
+    int item_count = sizeof(items) / sizeof(items[0]);
 
-    int baggage_weight = calc_baggage_weight(my_item);
-    printf("%d\n", calc_baggage_tariff(baggage_weight));
-    printf("%d\n", calc_baggage_tariff(calc_baggage_weight(my_item2)));
-    printf("%d\n", calc_baggage_tariff(calc_baggage_weight(my_item3)));
+    for (int i = 0; i < item_count; i++) {
+        print_item_summary(items[i]);
+    }
 
-    int total_yen = my_item.price * my_item.qty;
-    int total_idr = calc_kurs_idr(total_yen);
-    
-    printf("%s: Rp %d\n", my_item.name, total_idr);
+
 }
