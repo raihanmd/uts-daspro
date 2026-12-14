@@ -384,7 +384,7 @@ int main() {
 }
 
 /*
-Convert yen to rupiah with fixed rate defined above (1 円 - 110 IDR)
+Convert yen to rupiah with fixed rate defined: (1 円 = 110 IDR)
 
 @param[in] yen_amount The amount of yen
 @param[out] rupiah amount in specified yen amount
