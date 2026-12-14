@@ -1,10 +1,8 @@
 #include "./data.c"
 #include "./functional/functional.c"
+#include <stdio.h>
 
 int main() {
-  int item_count = sizeof(items) / sizeof(items[0]);
-
-  for (int i = 0; i < item_count; i++) {
-    print_item_summary(items[i]);
-  }
+  printf("ようこそ俺の店へ　〜〜");
+  // display catalogs
 }

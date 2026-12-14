@@ -4,10 +4,11 @@
 #define DATA
 
 enum TYPE {
-  PILIHAN_PELANGGAN,
-  PILIHAN_SELLER,
+  BUYER_PICK,
+  SELLER_PICK,
 };
 
+// * NOTE: int is 4 bytes long
 struct ITEM {
   char name[50];
   enum TYPE type;
