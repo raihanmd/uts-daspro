@@ -125,7 +125,7 @@ long calc_grand_total(long total_rp) {
   return total_rp - calc_discount(total_rp);
 }
 
-void calc_bill_functional(const struct CART *cart, struct BILL *out) {
+void calc_bill(const struct CART *cart, struct BILL *out) {
   long price = 0;
   long fee = 0;
   long weight = 0;
