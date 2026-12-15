@@ -12,6 +12,27 @@
 #define TYPE_COL 13
 #define VOLUME_COL 10
 
+/*
+Print an amount with dot as thousand separator (3903493 -> 3.903.493)
+
+@param[in] value Amount to print
+@param[out] number printed to stdout
+*/
+void print_thousand(long value) {
+  char digits[24];
+  unsigned long mag = value < 0 ? -(unsigned long)value : (unsigned long)value;
+  int len = snprintf(digits, sizeof digits, "%lu", mag);
+
+  if (value < 0)
+    putchar('-');
+
+  for (int i = 0; i < len; i++) {
+    if (i > 0 && (len - i) % 3 == 0)
+      putchar('.');
+    putchar(digits[i]);
+  }
+}
+
 static void print_dashes(int width) {
   for (int i = 0; i < width; i++)
     putchar('-');
@@ -51,9 +72,15 @@ void print_catalog(void) {
                TYPE_COL + 3 + VOLUME_COL);
 
   for (int i = 0; i < item_count; i++) {
-    printf("%*d | %-*s | %*d | %*d g | %-*s | %s\n", NO_COL, i + 1, NAME_COL,
-           items[i].name, PRICE_COL, items[i].price, WEIGHT_COL - 2,
-           items[i].weight, TYPE_COL, type_label(items[i].type),
+    long price = items[i].price;
+    int price_len = snprintf(NULL, 0, "%ld", price);
+    int price_width = price_len + (price_len - 1) / 3;
+
+    printf("%*d | %-*s | %*s", NO_COL, i + 1, NAME_COL, items[i].name,
+           PRICE_COL - price_width - 2, "");
+    print_thousand(price);
+    printf(" 円 | %*d g | %-*s | %s\n", WEIGHT_COL - 2, items[i].weight, TYPE_COL,
+           type_label(items[i].type),
            items[i].is_big_volume ? "besar (x2)" : "normal");
   }
   print_dashes(NO_COL + 3 + NAME_COL + 3 + PRICE_COL + 3 + WEIGHT_COL + 3 +
@@ -282,7 +309,7 @@ void main_loop() {
         break;
       }
 
-      calc_bill_functional(&cart, &bill);
+      calc_bill(&cart, &bill);
       print_bill(&bill);
 
       cart = (struct CART){0};

@@ -14,9 +14,7 @@ struct BILL {
   long pay;
 };
 
-void calc_bill_functional(const struct CART *cart, struct BILL *out);
-
-void calc_bill_procedural(const struct CART *cart, struct BILL *out);
+void calc_bill(const struct CART *cart, struct BILL *out);
 
 void print_bill(const struct BILL *bill);
 

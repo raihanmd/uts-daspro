@@ -21,4 +21,6 @@ void print_cart(const struct CART *cart);
 
 void print_menu();
 
+void print_thousand(long value);
+
 #endif

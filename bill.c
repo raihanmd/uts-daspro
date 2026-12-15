@@ -1,26 +1,6 @@
 #include "bill.h"
+#include "cli.h"
 #include <stdio.h>
-
-/*
-Print an amount with dot as thousand separator (3903493 -> 3.903.493)
-
-@param[in] value Amount to print
-@param[out] number printed to stdout
-*/
-static void print_thousand(long value) {
-  char digits[24];
-  unsigned long mag = value < 0 ? -(unsigned long)value : (unsigned long)value;
-  int len = snprintf(digits, sizeof digits, "%lu", mag);
-
-  if (value < 0)
-    putchar('-');
-
-  for (int i = 0; i < len; i++) {
-    if (i > 0 && (len - i) % 3 == 0)
-      putchar('.');
-    putchar(digits[i]);
-  }
-}
 
 /*
 Print the whole bill as a receipt
