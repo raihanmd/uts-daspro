@@ -1,3 +1,4 @@
+#include "../bill.h"
 #include "../const.h"
 #include "../data.h"
 
@@ -122,4 +123,32 @@ Calc grand total after discount
 */
 long calc_grand_total(long total_rp) {
   return total_rp - calc_discount(total_rp);
+}
+
+void calc_bill_functional(const struct CART *cart, struct BILL *out) {
+  long price = 0;
+  long fee = 0;
+  long weight = 0;
+
+  for (int i = 0; i < cart->count; i++) {
+    const struct ITEM *item = &items[cart->lines[i].item_index];
+    int qty = cart->lines[i].qty;
+
+    price += calc_price(item, qty);
+    fee += calc_fee(item, qty);
+    weight += calc_total_weight(item, qty);
+  }
+
+  long baggage = calc_baggage_fee(weight);
+  long total_yen = price + fee + baggage;
+  long total_rp = to_rupiah(total_yen);
+
+  out->price = price;
+  out->fee = fee;
+  out->weight = weight;
+  out->baggage = baggage;
+  out->total_yen = total_yen;
+  out->total_rp = total_rp;
+  out->discount = calc_discount(total_rp);
+  out->pay = calc_grand_total(total_rp);
 }

@@ -1,4 +1,5 @@
 #include "cli.h"
+#include "bill.h"
 #include "const.h"
 #include "data.h"
 #include <stdio.h>
@@ -273,9 +274,21 @@ void main_loop() {
       print_cart(&cart);
       break;
     }
-    case 4:
-      printf("Pilihan 4!\n");
+    case 4: {
+      struct BILL bill;
+
+      if (cart_is_empty(&cart)) {
+        printf("Keranjang masih kosong, tidak ada yang bisa dicheckout.\n");
+        break;
+      }
+
+      calc_bill_functional(&cart, &bill);
+      print_bill(&bill);
+
+      cart = (struct CART){0};
+      printf("\nKeranjang sudah dikosongkan.\n");
       break;
+    }
     }
 
     wait_any_key();
