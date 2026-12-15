@@ -1,0 +1,18 @@
+#ifndef CONST_H
+#define CONST_H
+
+// const TERJASTIP
+#define FEE_BUYER_PERCENT 20
+#define FEE_SELLER_PERCENT 30
+#define PERCENT_DENOM 100
+#define TARIF_BAGGAGE_PER_KG 1300
+#define GRAM_PER_KG 1000
+#define MIN_BILLABLE_GRAM 1000
+#define KURS_YEN 110
+#define DISCOUNT_THRESHOLD_RP 1000000L
+#define DISCOUNT_PERCENT 5
+
+// max qty per item
+#define QTY_MAX_PER_LINE 1000
+
+#endif

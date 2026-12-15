@@ -1,4 +1,7 @@
 #include "./cli.c"
 #include "./data.c"
 
-int main() { print_catalog(); }
+int main(void) {
+  main_loop();
+  return 0;
+}
